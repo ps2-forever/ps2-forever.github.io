@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PS2 Forever — Termos de Uso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #06040f;
+    --bg-card: #0d0a1e;
+    --bg-panel: #110e24;
+    --neon-blue: #00d4ff;
+    --neon-green: #39ff14;
+    --neon-purple: #bf00ff;
+    --neon-pink: #ff006e;
+    --neon-orange: #ff8c00;
+    --gold: #ffd700;
+    --text-main: #e8e0ff;
+    --text-dim: #8b80b0;
+    --border-glow: rgba(255,140,0,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* SCANLINES */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.18) 2px,
+      rgba(0,0,0,0.18) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* CRT VIGNETTE */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.72) 100%);
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* HEADER — warm orange/gold palette for Termos de Uso */
+  header {
+    position: relative;
+    text-align: center;
+    padding: 60px 20px 40px;
+    overflow: hidden;
+  }
+
+  .header-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,140,0,0.22) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 100%, rgba(255,0,110,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 30% at 80% 80%, rgba(255,215,0,0.1) 0%, transparent 60%);
+    z-index: 0;
+  }
+
+  /* RETRO GRID FLOOR */
+  .grid-floor {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background-image:
+      linear-gradient(rgba(255,140,0,0.18) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,140,0,0.18) 1px, transparent 1px);
+    background-size: 40px 40px;
+    transform: perspective(300px) rotateX(60deg);
+    transform-origin: bottom center;
+    opacity: 0.6;
+    z-index: 0;
+  }
+
+  .header-content { position: relative; z-index: 1; }
+
+  .ps2-logo-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--neon-orange), var(--neon-pink));
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    padding: 6px 14px;
+    border-radius: 3px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(255,140,0,0.5), 0 0 40px rgba(255,0,110,0.3);
+    animation: pulse-badge 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-badge {
+    0%, 100% { box-shadow: 0 0 20px rgba(255,140,0,0.5), 0 0 40px rgba(255,0,110,0.3); }
+    50% { box-shadow: 0 0 30px rgba(255,140,0,0.8), 0 0 60px rgba(255,0,110,0.5); }
+  }
+
+  h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(14px, 3.5vw, 26px);
+    color: #fff;
+    text-shadow:
+      0 0 10px var(--neon-orange),
+      0 0 30px rgba(255,140,0,0.5),
+      0 0 60px rgba(255,140,0,0.2);
+    line-height: 1.5;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+
+  .subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .update-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    background: rgba(255,215,0,0.08);
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+  }
+
+  .update-chip::before {
+    content: '▶';
+    font-size: 9px;
+    animation: blink 1.2s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* MAIN */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  .section {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border-glow);
+    border-radius: 6px;
+    padding: 32px 36px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    animation: fadeIn 0.5s ease both;
+  }
+
+  .section:hover {
+    border-color: rgba(255,140,0,0.55);
+    box-shadow: 0 0 24px rgba(255,140,0,0.07), inset 0 0 40px rgba(255,140,0,0.03);
+  }
+
+  /* Orange accent line */
+  .section::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--neon-orange), var(--neon-pink));
+    border-radius: 6px 0 0 6px;
+  }
+
+  .section-num {
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    background: linear-gradient(135deg, var(--neon-orange), var(--neon-pink));
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+
+  h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  p {
+    color: var(--text-main);
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    opacity: 0.9;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+  }
+
+  ul li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 8px;
+    font-size: 15.5px;
+    color: var(--text-main);
+    opacity: 0.9;
+  }
+
+  ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--neon-orange);
+    font-size: 14px;
+  }
+
+  .highlight-box {
+    background: rgba(255,140,0,0.05);
+    border: 1px solid rgba(255,140,0,0.2);
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 16px 0 0;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: rgba(255,200,80,0.9);
+    line-height: 1.6;
+  }
+
+  .highlight-box.red {
+    background: rgba(255,0,110,0.05);
+    border-color: rgba(255,0,110,0.2);
+    color: rgba(255,130,160,0.9);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 8px 0 20px;
+    opacity: 0.4;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-orange), transparent);
+  }
+
+  .divider-icon {
+    font-size: 18px;
+    filter: drop-shadow(0 0 6px var(--neon-orange));
+  }
+
+  .pixel-corner {
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    color: rgba(255,140,0,0.3);
+    letter-spacing: 1px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid rgba(255,140,0,0.12);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+  }
+
+  footer .footer-logo {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: var(--neon-orange);
+    display: block;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px var(--neon-orange);
+  }
+
+  .footer-icons {
+    margin: 14px 0 10px;
+    font-size: 20px;
+    letter-spacing: 8px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section:nth-child(1)  { animation-delay: 0.05s; }
+  .section:nth-child(2)  { animation-delay: 0.10s; }
+  .section:nth-child(3)  { animation-delay: 0.15s; }
+  .section:nth-child(4)  { animation-delay: 0.20s; }
+  .section:nth-child(5)  { animation-delay: 0.25s; }
+  .section:nth-child(6)  { animation-delay: 0.30s; }
+  .section:nth-child(7)  { animation-delay: 0.35s; }
+  .section:nth-child(8)  { animation-delay: 0.40s; }
+  .section:nth-child(9)  { animation-delay: 0.45s; }
+  .section:nth-child(10) { animation-delay: 0.50s; }
+  .section:nth-child(11) { animation-delay: 0.55s; }
+  .section:nth-child(12) { animation-delay: 0.60s; }
+
+  .particle {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    border-radius: 0;
+    pointer-events: none;
+    animation: float-up linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes float-up {
+    0% { transform: translateY(100vh); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-20px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="particle" style="left:5%;background:#ff8c00;animation-duration:12s;animation-delay:0s;"></div>
+<div class="particle" style="left:20%;background:#ffd700;animation-duration:16s;animation-delay:2s;"></div>
+<div class="particle" style="left:38%;background:#ff006e;animation-duration:10s;animation-delay:5s;"></div>
+<div class="particle" style="left:57%;background:#ff8c00;animation-duration:14s;animation-delay:1s;"></div>
+<div class="particle" style="left:73%;background:#ffd700;animation-duration:11s;animation-delay:7s;"></div>
+<div class="particle" style="left:88%;background:#ff006e;animation-duration:13s;animation-delay:3s;"></div>
+
+<header>
+  <div class="header-bg"></div>
+  <div class="grid-floor"></div>
+  <div class="header-content">
+    <div class="ps2-logo-badge">PS2 FOREVER</div>
+    <h1>Termos de Uso</h1>
+    <p class="subtitle">Regras &amp; condições de uso do aplicativo</p>
+    <div class="update-chip">ÚLTIMA ATUALIZAÇÃO: 09 DE MAIO DE 2026</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="divider"><span class="divider-icon">📀</span></div>
+
+  <!-- 1 -->
+  <div class="section">
+    <span class="section-num">01</span>
+    <h2>Natureza do aplicativo</h2>
+    <p>O PS2 Forever é um aplicativo que atua como agregador, organizador e facilitador de acesso a informações, catálogos, listas e links de terceiros. O aplicativo não é responsável pela criação, hospedagem, manutenção, disponibilidade ou moderação do conteúdo fornecido por fontes externas.</p>
+    <p>O PS2 Forever pode exibir botões, atalhos, referências, redirecionamentos, integrações e recursos que levam o usuário a conteúdos externos. Quando isso ocorrer, o conteúdo acessado passa a ser de responsabilidade exclusiva do respectivo terceiro.</p>
+    <span class="pixel-corner">APP.INFO</span>
+  </div>
+
+  <!-- 2 -->
+  <div class="section">
+    <span class="section-num">02</span>
+    <h2>Ausência de hospedagem de conteúdo</h2>
+    <p>O PS2 Forever não declara, garante nem assume que seja titular, distribuidor, sublicenciante ou custodiante de jogos, aplicativos, temas, artes, arquivos, imagens, páginas, links ou quaisquer outros materiais acessados por meio do aplicativo.</p>
+    <div class="highlight-box">📌 Na medida do possível, o aplicativo apenas apresenta referências e caminhos de acesso a conteúdos já disponibilizados por terceiros. Qualquer indisponibilidade ou erro em conteúdo de terceiros não gera responsabilidade do PS2 Forever.</div>
+    <span class="pixel-corner">HOST.NONE</span>
+  </div>
+
+  <!-- 3 -->
+  <div class="section">
+    <span class="section-num">03</span>
+    <h2>Uso por conta e risco do usuário</h2>
+    <p>O uso do aplicativo é de inteira responsabilidade do usuário. O PS2 Forever é fornecido no estado em que se encontra, sem garantias de disponibilidade contínua, compatibilidade ou exatidão.</p>
+    <p>O usuário reconhece que algumas funções do aplicativo podem:</p>
+    <ul>
+      <li>Baixar arquivos de fontes externas</li>
+      <li>Abrir links em navegadores ou aplicativos de terceiros</li>
+      <li>Instalar, copiar, organizar, converter, renomear ou excluir arquivos locais</li>
+      <li>Modificar pastas, configurações e estruturas de armazenamento do usuário</li>
+      <li>Depender de conexão com a internet, serviços remotos ou permissões do sistema</li>
+    </ul>
+    <div class="highlight-box red">⚠️ O usuário assume integralmente os riscos relacionados a essas operações, incluindo perda de dados, incompatibilidade, falha de instalação ou qualquer outra consequência.</div>
+    <span class="pixel-corner">RISK.USR</span>
+  </div>
+
+  <!-- 4 -->
+  <div class="section">
+    <span class="section-num">04</span>
+    <h2>Responsabilidade do usuário sobre seus dispositivos e arquivos</h2>
+    <p>O usuário é o único responsável por:</p>
+    <ul>
+      <li>Verificar a origem, integridade, compatibilidade e legalidade de qualquer conteúdo acessado</li>
+      <li>Criar cópias de segurança antes de instalar, converter, mover, sobrescrever ou excluir arquivos</li>
+      <li>Manter permissões, espaço em disco, conexão e configuração adequadas ao uso</li>
+      <li>Observar as leis aplicáveis, os direitos de terceiros e os termos dos serviços acessados</li>
+    </ul>
+    <p>O PS2 Forever não responde por danos diretos, indiretos, incidentais, consequenciais ou especiais, incluindo perda de dados, falhas de sistema ou qualquer prejuízo decorrente do uso do aplicativo.</p>
+    <span class="pixel-corner">USER.RESP</span>
+  </div>
+
+  <!-- 5 -->
+  <div class="section">
+    <span class="section-num">05</span>
+    <h2>Conteúdos de terceiros e links externos</h2>
+    <p>O aplicativo pode exibir ou abrir conteúdos provenientes de terceiros, como páginas da web, repositórios, arquivos hospedados em serviços externos, imagens, temas, artes, listas e outros recursos similares.</p>
+    <p>O PS2 Forever não controla e não se responsabiliza por:</p>
+    <ul>
+      <li>Precisão, completude ou atualidade de informações fornecidas por terceiros</li>
+      <li>Segurança, disponibilidade, permanência ou legitimidade de links externos</li>
+      <li>Mudanças de política, cobrança, remoção de conteúdo ou encerramento de serviços de terceiros</li>
+      <li>Eventuais softwares, scripts, anúncios, cookies, rastreadores ou práticas adotadas por sites externos</li>
+    </ul>
+    <div class="highlight-box">🔗 O acesso a qualquer link externo é feito por conta e risco do usuário.</div>
+    <span class="pixel-corner">EXT.LINK</span>
+  </div>
+
+  <!-- 6 -->
+  <div class="section">
+    <span class="section-num">06</span>
+    <h2>Verificação de compatibilidade e legalidade</h2>
+    <p>O PS2 Forever não garante que qualquer conteúdo listado, baixado, convertido, instalado ou exibido seja compatível com todos os modelos de aparelho, versões de sistema, regiões ou formatos.</p>
+    <p>Também não é responsabilidade do aplicativo verificar, em nome do usuário, a titularidade, a licença, a autorização de distribuição ou a legalidade de cada item disponibilizado por terceiros. O usuário deve conferir, por conta própria, se possui direito de acessar, baixar, armazenar e utilizar o material desejado.</p>
+    <span class="pixel-corner">LEGAL.CHK</span>
+  </div>
+
+  <!-- 7 -->
+  <div class="section">
+    <span class="section-num">07</span>
+    <h2>Disponibilidade do serviço</h2>
+    <p>O PS2 Forever pode ser alterado, suspenso, interrompido ou encerrado a qualquer momento, total ou parcialmente, com ou sem aviso prévio, especialmente em caso de manutenção, ajustes técnicos, mudanças de API ou motivos operacionais.</p>
+    <p>O aplicativo depende de serviços externos para parte de suas funcionalidades, portanto o funcionamento pode variar conforme a disponibilidade dessas fontes e não há garantia de continuidade indefinida.</p>
+    <span class="pixel-corner">SVC.AVAIL</span>
+  </div>
+
+  <!-- 8 -->
+  <div class="section">
+    <span class="section-num">08</span>
+    <h2>Isenção de garantias</h2>
+    <p>Na máxima extensão permitida pela legislação aplicável, o PS2 Forever é fornecido "como está" e "conforme disponível", sem garantias expressas ou implícitas, incluindo, sem limitação, garantias de comerciabilidade, adequação a um propósito específico, não violação de direitos de terceiros, precisão de informações, segurança ou funcionamento ininterrupto.</p>
+    <span class="pixel-corner">NOWARRANTY</span>
+  </div>
+
+  <!-- 9 -->
+  <div class="section">
+    <span class="section-num">09</span>
+    <h2>Limitação de responsabilidade</h2>
+    <p>Na máxima extensão permitida pela legislação aplicável, o PS2 Forever, seus desenvolvedores, mantenedores, colaboradores e operadores não serão responsabilizados por quaisquer perdas, danos, reclamações ou prejuízos decorrentes de:</p>
+    <ul>
+      <li>Uso ou impossibilidade de uso do aplicativo</li>
+      <li>Acesso a links, arquivos ou serviços de terceiros</li>
+      <li>Conteúdo disponibilizado por terceiros</li>
+      <li>Alterações em APIs, servidores ou fontes externas</li>
+      <li>Ações, omissões ou decisões tomadas pelo próprio usuário</li>
+      <li>Danos a dados, arquivos, configurações, mídias ou dispositivos do usuário</li>
+    </ul>
+    <span class="pixel-corner">LIAB.LMT</span>
+  </div>
+
+  <!-- 10 -->
+  <div class="section">
+    <span class="section-num">10</span>
+    <h2>Alterações destes termos</h2>
+    <p>Estes Termos de Uso podem ser atualizados a qualquer momento. A versão mais recente substitui as anteriores a partir da data de publicação indicada no topo deste documento.</p>
+    <div class="highlight-box">📋 O uso contínuo do aplicativo após a atualização implica aceitação dos novos termos.</div>
+    <span class="pixel-corner">VER.LOG</span>
+  </div>
+
+  <!-- 11 -->
+  <div class="section">
+    <span class="section-num">11</span>
+    <h2>Contato</h2>
+    <p>Se necessário, o usuário poderá buscar suporte pelos canais oficiais informados pelo projeto ou pela comunidade responsável pelo aplicativo.</p>
+    <span class="pixel-corner">CONTACT.INF</span>
+  </div>
+
+  <!-- 12 -->
+  <div class="section">
+    <span class="section-num">12</span>
+    <h2>Disposições finais</h2>
+    <p>Caso alguma cláusula deste documento seja considerada inválida, ilegal ou inexequível, as demais permanecerão em vigor.</p>
+    <p>Este documento tem finalidade informativa e operacional para o uso do aplicativo e não substitui assessoria jurídica profissional.</p>
+    <span class="pixel-corner">README.TXT</span>
+  </div>
+
+</div>
+
+<footer>
+  <span class="footer-logo">PS2 FOREVER</span>
+  <div class="footer-icons">🎮 🕹️ 💾 📀 🖥️</div>
+  <p>© 2026 PS2 Forever · Todos os direitos reservados</p>
+  <p style="margin-top:6px;">TERMOS DE USO · v1.0.0</p>
+</footer>
+
+</body>
+</html>

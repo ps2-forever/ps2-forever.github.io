@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PS2 Forever — Política de Privacidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #06040f;
+    --bg-card: #0d0a1e;
+    --bg-panel: #110e24;
+    --neon-blue: #00d4ff;
+    --neon-green: #39ff14;
+    --neon-purple: #bf00ff;
+    --neon-pink: #ff006e;
+    --gold: #ffd700;
+    --text-main: #e8e0ff;
+    --text-dim: #8b80b0;
+    --border-glow: rgba(0, 212, 255, 0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* SCANLINES */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.18) 2px,
+      rgba(0,0,0,0.18) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* CRT VIGNETTE */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.7) 100%);
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    text-align: center;
+    padding: 60px 20px 40px;
+    overflow: hidden;
+  }
+
+  .header-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(191,0,255,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 100%, rgba(0,212,255,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 30% at 80% 80%, rgba(57,255,20,0.08) 0%, transparent 60%);
+    z-index: 0;
+  }
+
+  /* GRID FLOOR */
+  .grid-floor {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.15) 1px, transparent 1px);
+    background-size: 40px 40px;
+    transform: perspective(300px) rotateX(60deg);
+    transform-origin: bottom center;
+    opacity: 0.6;
+    z-index: 0;
+  }
+
+  .header-content { position: relative; z-index: 1; }
+
+  .ps2-logo-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    padding: 6px 14px;
+    border-radius: 3px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(0,212,255,0.5), 0 0 40px rgba(191,0,255,0.3);
+    animation: pulse-badge 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-badge {
+    0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.5), 0 0 40px rgba(191,0,255,0.3); }
+    50% { box-shadow: 0 0 30px rgba(0,212,255,0.8), 0 0 60px rgba(191,0,255,0.5); }
+  }
+
+  h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(14px, 3.5vw, 26px);
+    color: #fff;
+    text-shadow:
+      0 0 10px var(--neon-blue),
+      0 0 30px rgba(0,212,255,0.5),
+      0 0 60px rgba(0,212,255,0.2);
+    line-height: 1.5;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+
+  .subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--neon-green);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  /* LAST UPDATE CHIP */
+  .update-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    background: rgba(57,255,20,0.08);
+    border: 1px solid rgba(57,255,20,0.3);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--neon-green);
+  }
+
+  .update-chip::before {
+    content: '▶';
+    font-size: 9px;
+    animation: blink 1.2s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* SECTION CARD */
+  .section {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border-glow);
+    border-radius: 6px;
+    padding: 32px 36px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    animation: fadeIn 0.5s ease both;
+  }
+
+  .section:hover {
+    border-color: rgba(0,212,255,0.6);
+    box-shadow: 0 0 24px rgba(0,212,255,0.08), inset 0 0 40px rgba(0,212,255,0.03);
+  }
+
+  /* Accent line left */
+  .section::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--neon-blue), var(--neon-purple));
+    border-radius: 6px 0 0 6px;
+  }
+
+  /* Section number badge */
+  .section-num {
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+
+  h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  p {
+    color: var(--text-main);
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    opacity: 0.9;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+  }
+
+  ul li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 8px;
+    font-size: 15.5px;
+    color: var(--text-main);
+    opacity: 0.9;
+  }
+
+  ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--neon-blue);
+    font-size: 14px;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 16px 0 0;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: rgba(0,212,255,0.85);
+    line-height: 1.6;
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 8px 0 20px;
+    opacity: 0.4;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+  }
+
+  .divider-icon {
+    font-size: 18px;
+    filter: drop-shadow(0 0 6px var(--neon-blue));
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid rgba(0,212,255,0.1);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+  }
+
+  footer .footer-logo {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: var(--neon-blue);
+    display: block;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px var(--neon-blue);
+  }
+
+  .footer-icons {
+    margin: 14px 0 10px;
+    font-size: 20px;
+    filter: grayscale(0.3);
+    letter-spacing: 8px;
+  }
+
+  /* PIXEL CORNER DECORATION */
+  .pixel-corner {
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    color: rgba(191,0,255,0.35);
+    letter-spacing: 1px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+  .section:nth-child(6) { animation-delay: 0.3s; }
+  .section:nth-child(7) { animation-delay: 0.35s; }
+  .section:nth-child(8) { animation-delay: 0.4s; }
+  .section:nth-child(9) { animation-delay: 0.45s; }
+  .section:nth-child(10) { animation-delay: 0.5s; }
+  .section:nth-child(11) { animation-delay: 0.55s; }
+
+  /* Floating pixel particles */
+  .particle {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    border-radius: 0;
+    pointer-events: none;
+    animation: float-up linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes float-up {
+    0% { transform: translateY(100vh); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-20px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating particles -->
+<div class="particle" style="left:8%;background:#00d4ff;animation-duration:12s;animation-delay:0s;"></div>
+<div class="particle" style="left:22%;background:#bf00ff;animation-duration:15s;animation-delay:3s;"></div>
+<div class="particle" style="left:40%;background:#39ff14;animation-duration:10s;animation-delay:6s;"></div>
+<div class="particle" style="left:60%;background:#00d4ff;animation-duration:14s;animation-delay:1s;"></div>
+<div class="particle" style="left:75%;background:#bf00ff;animation-duration:11s;animation-delay:8s;"></div>
+<div class="particle" style="left:90%;background:#ffd700;animation-duration:13s;animation-delay:4s;"></div>
+
+<header>
+  <div class="header-bg"></div>
+  <div class="grid-floor"></div>
+  <div class="header-content">
+    <div class="ps2-logo-badge">PS2 FOREVER</div>
+    <h1>Política de Privacidade</h1>
+    <p class="subtitle">Informações sobre dados &amp; proteção</p>
+    <div class="update-chip">ÚLTIMA ATUALIZAÇÃO: 09 DE MAIO DE 2026</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="divider"><span class="divider-icon">🎮</span></div>
+
+  <!-- 1 -->
+  <div class="section">
+    <span class="section-num">01</span>
+    <h2>Quais dados podem ser coletados</h2>
+    <p>O PS2 Forever pode coletar ou receber, conforme o fluxo de uso do app:</p>
+    <ul>
+      <li>E-mail informado no cadastro e no login</li>
+      <li>Nome de usuário informado pelo próprio usuário</li>
+      <li>Senha de acesso, enviada diretamente ao serviço de autenticação para criação ou validação da conta</li>
+      <li>Dados de perfil necessários para identificar a conta e exibir informações ao usuário</li>
+      <li>Informações técnicas e de uso, como registros de erro, preferências locais, estado de instalação e dados necessários para funcionamento do aplicativo</li>
+      <li>Dados relacionados a interações com recursos externos, como abertura de links, downloads e autenticação por serviços de terceiros</li>
+    </ul>
+    <div class="highlight-box">ℹ️ O aplicativo não foi projetado para coletar dados sensíveis de forma intencional, mas pode tratar dados fornecidos pelo próprio usuário ou necessários para execução dos recursos do sistema.</div>
+    <span class="pixel-corner">PRIVACY.SYS</span>
+  </div>
+
+  <!-- 2 -->
+  <div class="section">
+    <span class="section-num">02</span>
+    <h2>Finalidade do uso dos dados</h2>
+    <p>Os dados são tratados para as seguintes finalidades:</p>
+    <ul>
+      <li>Criar e manter a conta do usuário</li>
+      <li>Permitir autenticação e acesso às funcionalidades</li>
+      <li>Identificar o usuário na plataforma e, quando aplicável, em fluxos de pagamento, planos ou suporte</li>
+      <li>Viabilizar comunicação operacional, recuperação de acesso, confirmação de cadastro e notificações relacionadas ao serviço</li>
+      <li>Personalizar preferências e manter configurações locais do aplicativo</li>
+      <li>Executar downloads, instalações, atualizações, organização de arquivos e demais funções escolhidas pelo usuário</li>
+      <li>Melhorar estabilidade, compatibilidade e diagnóstico de falhas</li>
+    </ul>
+    <span class="pixel-corner">DATA.USE</span>
+  </div>
+
+  <!-- 3 -->
+  <div class="section">
+    <span class="section-num">03</span>
+    <h2>Como os dados são tratados</h2>
+    <p>O PS2 Forever pode armazenar ou processar dados por meio de serviços locais e remotos necessários ao funcionamento do aplicativo, incluindo a plataforma de autenticação e catálogo utilizada pelo projeto.</p>
+    <p>O tratamento pode ocorrer de forma automatizada, em especial para:</p>
+    <ul>
+      <li>Autenticação de acesso</li>
+      <li>Vinculação da conta aos recursos do aplicativo</li>
+      <li>Recuperação de configurações</li>
+      <li>Exibição de informações do perfil</li>
+      <li>Registro de eventos técnicos essenciais ao funcionamento</li>
+    </ul>
+    <span class="pixel-corner">PROCESS.EXE</span>
+  </div>
+
+  <!-- 4 -->
+  <div class="section">
+    <span class="section-num">04</span>
+    <h2>Compartilhamento com terceiros</h2>
+    <p>O PS2 Forever pode depender de serviços de terceiros para autenticação, hospedagem, catálogo, download, abertura de links externos, notificações ou recursos correlatos.</p>
+    <p>Nessas situações, os dados necessários podem ser processados por esses terceiros conforme suas próprias políticas e termos. O PS2 Forever não controla integralmente a forma como serviços externos tratam dados fora do aplicativo.</p>
+    <div class="highlight-box">⚠️ O usuário reconhece que, ao utilizar integrações externas, pode estar sujeito às políticas desses fornecedores.</div>
+    <span class="pixel-corner">THIRD.PTY</span>
+  </div>
+
+  <!-- 5 -->
+  <div class="section">
+    <span class="section-num">05</span>
+    <h2>Armazenamento e retenção</h2>
+    <p>Os dados podem ser mantidos enquanto a conta estiver ativa, enquanto forem necessários para cumprir a finalidade informada ou enquanto houver obrigação técnica, operacional ou legal de retenção.</p>
+    <p>Quando aplicável, o usuário pode solicitar a exclusão ou atualização de informações conforme as regras do serviço responsável pelo armazenamento da conta.</p>
+    <span class="pixel-corner">STORAGE.DAT</span>
+  </div>
+
+  <!-- 6 -->
+  <div class="section">
+    <span class="section-num">06</span>
+    <h2>Preferências e dados locais</h2>
+    <p>O aplicativo pode salvar localmente preferências de uso, caminhos de pastas, escolhas de instalação, estado da interface, tema visual e outras configurações necessárias para a experiência do usuário.</p>
+    <p>Esses dados ficam armazenados no dispositivo do próprio usuário e podem ser apagados ao limpar os dados do aplicativo, desinstalá-lo ou remover as configurações locais correspondentes.</p>
+    <span class="pixel-corner">LOCAL.CFG</span>
+  </div>
+
+  <!-- 7 -->
+  <div class="section">
+    <span class="section-num">07</span>
+    <h2>Segurança</h2>
+    <p>O PS2 Forever adota medidas razoáveis para proteger as informações processadas pelo aplicativo, mas nenhum sistema é totalmente livre de risco.</p>
+    <div class="highlight-box">🔐 O usuário é responsável por manter a segurança de sua conta, seu dispositivo, suas credenciais e suas informações de acesso, inclusive evitando compartilhar senha com terceiros.</div>
+    <span class="pixel-corner">SEC.SYS</span>
+  </div>
+
+  <!-- 8 -->
+  <div class="section">
+    <span class="section-num">08</span>
+    <h2>Direitos do usuário</h2>
+    <p>Na medida aplicável pela legislação vigente, o usuário pode solicitar:</p>
+    <ul>
+      <li>Confirmação sobre tratamento de dados</li>
+      <li>Acesso aos dados informados na conta</li>
+      <li>Correção de informações incompletas, inexatas ou desatualizadas</li>
+      <li>Exclusão ou bloqueio de dados, quando cabível</li>
+      <li>Esclarecimentos sobre o uso das informações</li>
+    </ul>
+    <p>Quando a informação estiver sob responsabilidade de uma plataforma externa, a solicitação poderá depender dos procedimentos desse terceiro.</p>
+    <span class="pixel-corner">USER.RGT</span>
+  </div>
+
+  <!-- 9 -->
+  <div class="section">
+    <span class="section-num">09</span>
+    <h2>Dados de menores de idade</h2>
+    <p>O aplicativo não é direcionado a crianças pequenas. Caso o usuário seja menor de idade, o uso deve ocorrer com orientação e supervisão do responsável legal, conforme a legislação aplicável.</p>
+    <span class="pixel-corner">AGE.CHK</span>
+  </div>
+
+  <!-- 10 -->
+  <div class="section">
+    <span class="section-num">10</span>
+    <h2>Alterações desta política</h2>
+    <p>Esta Política de Privacidade pode ser atualizada a qualquer momento para refletir alterações no aplicativo, nos serviços integrados ou em exigências legais.</p>
+    <div class="highlight-box">📋 A versão mais recente substitui as anteriores a partir da data de publicação.</div>
+    <span class="pixel-corner">VER.LOG</span>
+  </div>
+
+  <!-- 11 -->
+  <div class="section">
+    <span class="section-num">11</span>
+    <h2>Contato</h2>
+    <p>Se o usuário tiver dúvidas sobre privacidade, tratamento de dados ou conta, deverá utilizar os canais oficiais informados pelo projeto ou pela equipe responsável pelo serviço.</p>
+    <span class="pixel-corner">CONTACT.INF</span>
+  </div>
+
+  <!-- 12 -->
+  <div class="section">
+    <span class="section-num">12</span>
+    <h2>Observação final</h2>
+    <p>Este documento tem finalidade informativa e operacional e não substitui assessoria jurídica profissional.</p>
+    <span class="pixel-corner">README.TXT</span>
+  </div>
+
+</div>
+
+<footer>
+  <span class="footer-logo">PS2 FOREVER</span>
+  <div class="footer-icons">🎮 🕹️ 💾 📀 🖥️</div>
+  <p>© 2026 PS2 Forever · Todos os direitos reservados</p>
+  <p style="margin-top:6px;">POLÍTICA DE PRIVACIDADE · v1.0.0</p>
+</footer>
+
+</body>
+</html>

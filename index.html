@@ -3,38 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PS2 Forever — Termos de Uso</title>
+<title>PS2 FOREVER — Downloads Ilimitados</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-deep: #06040f;
-    --bg-card: #0d0a1e;
-    --bg-panel: #110e24;
-    --neon-blue: #00d4ff;
-    --neon-green: #39ff14;
-    --neon-purple: #bf00ff;
-    --neon-pink: #ff006e;
-    --neon-orange: #ff8c00;
+    --blue: #003087;
+    --blue-light: #0070cc;
+    --blue-glow: #00aaff;
+    --silver: #c8c8d0;
+    --silver-light: #e8e8f0;
+    --dark: #03050f;
+    --dark2: #080c1a;
+    --dark3: #0d1226;
     --gold: #ffd700;
-    --text-main: #e8e0ff;
-    --text-dim: #8b80b0;
-    --border-glow: rgba(255,140,0,0.25);
+    --green: #00ff88;
+    --red: #ff3366;
+    --white: #f0f4ff;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
   html { scroll-behavior: smooth; }
 
   body {
-    background-color: var(--bg-deep);
-    color: var(--text-main);
+    background: var(--dark);
+    color: var(--white);
     font-family: 'Rajdhani', sans-serif;
-    font-size: 17px;
-    line-height: 1.75;
+    font-size: 18px;
     overflow-x: hidden;
+    cursor: default;
   }
 
-  /* SCANLINES */
+  /* ── SCANLINES OVERLAY ── */
   body::before {
     content: '';
     position: fixed;
@@ -43,488 +44,1480 @@
       0deg,
       transparent,
       transparent 2px,
-      rgba(0,0,0,0.18) 2px,
-      rgba(0,0,0,0.18) 4px
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
     );
     pointer-events: none;
     z-index: 9999;
   }
 
-  /* CRT VIGNETTE */
+  /* ── NOISE TEXTURE ── */
   body::after {
     content: '';
     position: fixed;
     inset: 0;
-    background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.72) 100%);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
     pointer-events: none;
     z-index: 9998;
+    opacity: 0.5;
   }
 
-  /* HEADER — warm orange/gold palette for Termos de Uso */
-  header {
-    position: relative;
-    text-align: center;
-    padding: 60px 20px 40px;
-    overflow: hidden;
-  }
-
-  .header-bg {
-    position: absolute;
+  /* ── BACKGROUND GRID ── */
+  .bg-grid {
+    position: fixed;
     inset: 0;
-    background:
-      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,140,0,0.22) 0%, transparent 70%),
-      radial-gradient(ellipse 60% 40% at 20% 100%, rgba(255,0,110,0.12) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 30% at 80% 80%, rgba(255,215,0,0.1) 0%, transparent 60%);
-    z-index: 0;
-  }
-
-  /* RETRO GRID FLOOR */
-  .grid-floor {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 120px;
     background-image:
-      linear-gradient(rgba(255,140,0,0.18) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,140,0,0.18) 1px, transparent 1px);
-    background-size: 40px 40px;
-    transform: perspective(300px) rotateX(60deg);
-    transform-origin: bottom center;
-    opacity: 0.6;
+      linear-gradient(rgba(0, 112, 204, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 112, 204, 0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
     z-index: 0;
+    pointer-events: none;
   }
 
-  .header-content { position: relative; z-index: 1; }
-
-  .ps2-logo-badge {
-    display: inline-block;
-    background: linear-gradient(135deg, var(--neon-orange), var(--neon-pink));
-    color: #fff;
-    font-family: 'Press Start 2P', monospace;
-    font-size: 9px;
-    padding: 6px 14px;
-    border-radius: 3px;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
-    box-shadow: 0 0 20px rgba(255,140,0,0.5), 0 0 40px rgba(255,0,110,0.3);
-    animation: pulse-badge 3s ease-in-out infinite;
-  }
-
-  @keyframes pulse-badge {
-    0%, 100% { box-shadow: 0 0 20px rgba(255,140,0,0.5), 0 0 40px rgba(255,0,110,0.3); }
-    50% { box-shadow: 0 0 30px rgba(255,140,0,0.8), 0 0 60px rgba(255,0,110,0.5); }
-  }
-
-  h1 {
-    font-family: 'Press Start 2P', monospace;
-    font-size: clamp(14px, 3.5vw, 26px);
-    color: #fff;
-    text-shadow:
-      0 0 10px var(--neon-orange),
-      0 0 30px rgba(255,140,0,0.5),
-      0 0 60px rgba(255,140,0,0.2);
-    line-height: 1.5;
-    margin-bottom: 16px;
-    letter-spacing: 1px;
-  }
-
-  .subtitle {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 13px;
-    color: var(--gold);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    opacity: 0.85;
-  }
-
-  .update-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 20px;
-    background: rgba(255,215,0,0.08);
-    border: 1px solid rgba(255,215,0,0.3);
-    border-radius: 20px;
-    padding: 6px 16px;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 11px;
-    color: var(--gold);
-  }
-
-  .update-chip::before {
-    content: '▶';
-    font-size: 9px;
-    animation: blink 1.2s step-end infinite;
-  }
-
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-  }
-
-  /* MAIN */
-  .container {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 0 24px 80px;
-  }
-
-  .section {
-    position: relative;
-    background: var(--bg-card);
-    border: 1px solid var(--border-glow);
-    border-radius: 6px;
-    padding: 32px 36px;
-    margin-bottom: 20px;
+  /* ── SYMBOLS FLOATING ── */
+  .symbols {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
     overflow: hidden;
-    transition: border-color 0.3s, box-shadow 0.3s;
-    animation: fadeIn 0.5s ease both;
+  }
+  .sym {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.04;
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.06; }
+    90% { opacity: 0.06; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
   }
 
-  .section:hover {
-    border-color: rgba(255,140,0,0.55);
-    box-shadow: 0 0 24px rgba(255,140,0,0.07), inset 0 0 40px rgba(255,140,0,0.03);
+  /* ── HEADER ── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, rgba(3,5,15,0.98) 0%, rgba(3,5,15,0.6) 100%);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,112,204,0.3);
   }
 
-  /* Orange accent line */
-  .section::before {
+  .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, var(--blue-glow), var(--silver-light), var(--blue-glow));
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s ease infinite;
+    text-shadow: none;
+  }
+  @keyframes shimmer {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  nav { display: flex; gap: 32px; align-items: center; }
+  nav a {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--silver);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+  nav a::after {
     content: '';
     position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 3px;
-    background: linear-gradient(180deg, var(--neon-orange), var(--neon-pink));
-    border-radius: 6px 0 0 6px;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--blue-glow);
+    transform: scaleX(0);
+    transition: transform 0.2s;
   }
+  nav a:hover { color: var(--blue-glow); }
+  nav a:hover::after { transform: scaleX(1); }
 
-  .section-num {
-    display: inline-block;
-    font-family: 'Press Start 2P', monospace;
-    font-size: 8px;
-    background: linear-gradient(135deg, var(--neon-orange), var(--neon-pink));
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 3px;
-    margin-bottom: 12px;
-    letter-spacing: 1px;
-  }
-
-  h2 {
-    font-family: 'Rajdhani', sans-serif;
-    font-size: 22px;
+  .btn-nav {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
     font-weight: 700;
-    color: #fff;
-    margin-bottom: 16px;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
+    padding: 10px 24px;
+    background: transparent;
+    border: 2px solid var(--blue-light);
+    color: var(--blue-glow);
+    cursor: pointer;
     text-transform: uppercase;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.2s;
+  }
+  .btn-nav:hover {
+    background: var(--blue-light);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(0,170,255,0.5);
   }
 
-  p {
-    color: var(--text-main);
-    font-size: 16px;
-    font-weight: 400;
-    margin-bottom: 12px;
-    opacity: 0.9;
-  }
-
-  p:last-child { margin-bottom: 0; }
-
-  ul {
-    list-style: none;
-    padding: 0;
-    margin: 12px 0;
-  }
-
-  ul li {
+  /* ── HERO ── */
+  .hero {
     position: relative;
-    padding-left: 22px;
-    margin-bottom: 8px;
-    font-size: 15.5px;
-    color: var(--text-main);
-    opacity: 0.9;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    overflow: hidden;
   }
 
-  ul li::before {
-    content: '▸';
+  .hero-glow {
     position: absolute;
-    left: 0;
-    color: var(--neon-orange);
-    font-size: 14px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(ellipse, rgba(0,112,204,0.25) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%,100% { opacity: 0.6; transform: translate(-50%,-50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%,-50%) scale(1.1); }
   }
 
-  .highlight-box {
-    background: rgba(255,140,0,0.05);
-    border: 1px solid rgba(255,140,0,0.2);
-    border-radius: 4px;
-    padding: 14px 18px;
-    margin: 16px 0 0;
+  /* PS2 controller silhouette */
+  .controller-bg {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28rem;
+    opacity: 0.025;
+    user-select: none;
+    animation: controller-float 6s ease-in-out infinite;
+    filter: blur(2px);
+  }
+  @keyframes controller-float {
+    0%,100% { transform: translate(-50%,-50%) translateY(0); }
+    50% { transform: translate(-50%,-50%) translateY(-20px); }
+  }
+
+  .hero-badge {
     font-family: 'Share Tech Mono', monospace;
-    font-size: 13px;
-    color: rgba(255,200,80,0.9);
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    color: var(--blue-glow);
+    background: rgba(0,112,204,0.15);
+    border: 1px solid rgba(0,170,255,0.3);
+    padding: 6px 20px;
+    margin-bottom: 24px;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    animation: fadeInDown 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+    position: relative;
+    animation: fadeInDown 0.8s ease 0.1s both;
+  }
+  .hero-title .ps {
+    display: block;
+    color: var(--blue-glow);
+    text-shadow: 0 0 40px rgba(0,170,255,0.8), 0 0 80px rgba(0,170,255,0.4);
+  }
+  .hero-title .forever {
+    display: block;
+    background: linear-gradient(135deg, #fff 0%, var(--silver) 50%, var(--blue-glow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--silver);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    animation: fadeInDown 0.8s ease 0.2s both;
+  }
+
+  .hero-desc {
+    max-width: 580px;
+    font-size: 1.1rem;
+    color: rgba(200,200,210,0.7);
+    line-height: 1.7;
+    margin-bottom: 48px;
+    animation: fadeInDown 0.8s ease 0.3s both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInDown 0.8s ease 0.4s both;
+  }
+
+  .btn-primary {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 18px 44px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-light));
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    text-transform: uppercase;
+    clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    box-shadow: 0 0 30px rgba(0,112,204,0.5);
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 50px rgba(0,170,255,0.7); }
+  .btn-primary:hover::before { opacity: 1; }
+
+  .btn-secondary {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 16px 44px;
+    background: transparent;
+    border: 2px solid rgba(200,200,210,0.4);
+    color: var(--silver-light);
+    cursor: pointer;
+    text-transform: uppercase;
+    clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--blue-glow);
+    color: var(--blue-glow);
+    box-shadow: 0 0 30px rgba(0,170,255,0.3);
+    transform: translateY(-3px);
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(0,112,204,0.3);
+    border-bottom: 1px solid rgba(0,112,204,0.3);
+    background: rgba(8,12,26,0.8);
+    backdrop-filter: blur(20px);
+  }
+  .stat-item {
+    padding: 28px 16px;
+    text-align: center;
+    border-right: 1px solid rgba(0,112,204,0.15);
+    position: relative;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--blue-glow);
+    text-shadow: 0 0 20px rgba(0,170,255,0.6);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--silver);
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { position: relative; z-index: 2; }
+
+  .section-header {
+    text-align: center;
+    padding: 80px 40px 60px;
+  }
+  .section-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    color: var(--blue-glow);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    background: linear-gradient(135deg, #fff, var(--silver), var(--blue-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+  }
+  .section-line {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue-glow), transparent);
+    margin: 24px auto 0;
+  }
+
+  /* ── FEATURES ── */
+  .features {
+    padding: 0 40px 80px;
+  }
+  .features-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    background: rgba(0,112,204,0.1);
+    border: 1px solid rgba(0,112,204,0.2);
+  }
+  .feature-card {
+    background: var(--dark2);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--blue-glow);
+    transition: height 0.4s ease;
+    box-shadow: 0 0 10px var(--blue-glow);
+  }
+  .feature-card:hover::before { height: 100%; }
+  .feature-card:hover {
+    background: rgba(0,112,204,0.1);
+    border-color: rgba(0,170,255,0.2);
+  }
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .feature-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  .feature-desc {
+    color: rgba(200,200,210,0.6);
+    font-size: 0.95rem;
     line-height: 1.6;
   }
 
-  .highlight-box.red {
-    background: rgba(255,0,110,0.05);
-    border-color: rgba(255,0,110,0.2);
-    color: rgba(255,130,160,0.9);
+  /* ── PLANS ── */
+  #planos { padding-bottom: 100px; }
+
+  .plans-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    align-items: start;
   }
 
-  .divider {
+  .plan-card {
+    position: relative;
+    background: var(--dark2);
+    border: 1px solid rgba(0,112,204,0.25);
+    padding: 48px 36px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+  .plan-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,112,204,0.1) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .plan-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,112,204,0.3); }
+  .plan-card:hover::before { opacity: 1; }
+
+  .plan-card.featured {
+    border-color: var(--blue-glow);
+    background: rgba(0,48,135,0.3);
+    box-shadow: 0 0 40px rgba(0,170,255,0.2), inset 0 1px 0 rgba(0,170,255,0.3);
+  }
+  .plan-badge {
+    position: absolute;
+    top: -1px; right: 24px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    background: linear-gradient(90deg, var(--blue), var(--blue-light));
+    color: #fff;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%);
+  }
+
+  .plan-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--blue-glow);
+    margin-bottom: 20px;
+  }
+
+  .plan-price {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .plan-currency {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--silver);
+    margin-bottom: 8px;
+  }
+  .plan-amount {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(0,170,255,0.4);
+  }
+  .plan-period {
+    font-size: 0.85rem;
+    color: var(--silver);
+    margin-bottom: 8px;
+  }
+
+  .plan-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,112,204,0.5), transparent);
+    margin: 28px 0;
+  }
+
+  .plan-features { list-style: none; margin-bottom: 36px; }
+  .plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    font-size: 0.95rem;
+    color: rgba(230,230,240,0.85);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .plan-features li:last-child { border-bottom: none; }
+  .check {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    background: rgba(0,170,255,0.15);
+    border: 1px solid rgba(0,170,255,0.4);
+    border-radius: 50%;
     display: flex;
     align-items: center;
-    gap: 16px;
-    margin: 8px 0 20px;
-    opacity: 0.4;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: var(--blue-glow);
+    margin-top: 2px;
   }
 
-  .divider::before, .divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--neon-orange), transparent);
+  .plan-btn {
+    width: 100%;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 18px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  }
+  .plan-btn.primary-btn {
+    background: linear-gradient(135deg, var(--blue), var(--blue-light));
+    color: #fff;
+    box-shadow: 0 0 30px rgba(0,112,204,0.4);
+  }
+  .plan-btn.primary-btn:hover {
+    box-shadow: 0 0 50px rgba(0,170,255,0.7);
+    transform: translateY(-2px);
+  }
+  .plan-btn.outline-btn {
+    background: transparent;
+    border: 2px solid rgba(0,170,255,0.4);
+    color: var(--blue-glow);
+  }
+  .plan-btn.outline-btn:hover {
+    background: rgba(0,170,255,0.1);
+    border-color: var(--blue-glow);
+    transform: translateY(-2px);
+  }
+  .plan-btn.free-btn {
+    background: linear-gradient(135deg, #1a3a1a, #204820);
+    border: 1px solid rgba(0,255,136,0.4);
+    color: var(--green);
+    box-shadow: 0 0 20px rgba(0,255,136,0.15);
+  }
+  .plan-btn.free-btn:hover {
+    box-shadow: 0 0 40px rgba(0,255,136,0.35);
+    transform: translateY(-2px);
   }
 
-  .divider-icon {
-    font-size: 18px;
-    filter: drop-shadow(0 0 6px var(--neon-orange));
+  .plan-card.free-card {
+    border-color: rgba(0,255,136,0.25);
+  }
+  .plan-card.free-card .plan-name { color: var(--green); }
+  .plan-card.free-card .plan-amount { text-shadow: 0 0 20px rgba(0,255,136,0.4); }
+  .check.green {
+    background: rgba(0,255,136,0.1);
+    border-color: rgba(0,255,136,0.4);
+    color: var(--green);
   }
 
-  .pixel-corner {
-    position: absolute;
-    bottom: 12px;
-    right: 16px;
-    font-family: 'Press Start 2P', monospace;
-    font-size: 7px;
-    color: rgba(255,140,0,0.3);
+  /* ── SCREENSHOTS ── */
+  .app-section {
+    padding: 60px 40px 100px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .app-info { }
+  .app-info .section-tag { text-align: left; }
+  .app-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fff, var(--blue-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .app-desc {
+    color: rgba(200,200,210,0.7);
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+  .download-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .dl-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
     letter-spacing: 1px;
   }
+  .dl-btn:hover {
+    background: rgba(0,112,204,0.2);
+    border-color: var(--blue-glow);
+    transform: translateY(-2px);
+  }
+  .dl-btn-icon { font-size: 1.4rem; }
 
-  footer {
-    text-align: center;
-    padding: 40px 20px;
-    border-top: 1px solid rgba(255,140,0,0.12);
+  .app-mockup {
+    position: relative;
+  }
+  .mockup-window {
+    background: rgba(8,12,26,0.9);
+    border: 1px solid rgba(0,112,204,0.4);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 40px rgba(0,112,204,0.2);
+    position: relative;
+  }
+  .mockup-titlebar {
+    background: rgba(0,48,135,0.4);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(0,112,204,0.3);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.red { background: #ff5f57; }
+  .dot.yellow { background: #ffbd2e; }
+  .dot.green { background: #28c840; }
+  .mockup-titlebar-text {
     font-family: 'Share Tech Mono', monospace;
-    font-size: 11px;
-    color: var(--text-dim);
-    letter-spacing: 2px;
+    font-size: 0.75rem;
+    color: var(--silver);
+    margin-left: 8px;
+    letter-spacing: 1px;
+  }
+  .mockup-body {
+    padding: 20px;
+    min-height: 300px;
+  }
+  .mock-search {
+    background: rgba(0,112,204,0.1);
+    border: 1px solid rgba(0,112,204,0.3);
+    border-radius: 4px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--silver);
   }
 
-  footer .footer-logo {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 10px;
-    color: var(--neon-orange);
+  .mock-games-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .mock-game {
+    border: 1px solid rgba(0,112,204,0.2);
+    border-radius: 4px;
+    width: 100%;
+    aspect-ratio: 140 / 200;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+    background: rgba(0,20,50,0.6);
+    cursor: pointer;
+  }
+  .mock-game:hover {
+    border-color: var(--blue-glow);
+    box-shadow: 0 0 12px rgba(0,170,255,0.35);
+    transform: translateY(-2px);
+  }
+  .mock-game-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     display: block;
-    margin-bottom: 10px;
-    text-shadow: 0 0 10px var(--neon-orange);
+    border-radius: 3px;
+  }
+  .mock-game-title {
+    position: relative;
+    z-index: 2;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.48rem;
+    color: #fff;
+    text-align: center;
+    line-height: 1.2;
+    padding: 3px 3px 4px;
+    background: linear-gradient(0deg, rgba(0,0,0,0.82) 0%, transparent 100%);
   }
 
-  .footer-icons {
-    margin: 14px 0 10px;
-    font-size: 20px;
-    letter-spacing: 8px;
+  .mock-progress {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
   }
 
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(16px); }
+  .mock-progress-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--blue-glow);
+    white-space: nowrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(0,112,204,0.2);
+    background: rgba(3,5,15,0.9);
+    padding: 48px 40px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    letter-spacing: 6px;
+    color: var(--blue-glow);
+    opacity: 0.8;
+    margin-bottom: 16px;
+  }
+  .footer-text {
+    color: rgba(200,200,210,0.35);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+  }
+  .footer-symbols {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin: 20px 0;
+    font-size: 1.5rem;
+    opacity: 0.25;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .section:nth-child(1)  { animation-delay: 0.05s; }
-  .section:nth-child(2)  { animation-delay: 0.10s; }
-  .section:nth-child(3)  { animation-delay: 0.15s; }
-  .section:nth-child(4)  { animation-delay: 0.20s; }
-  .section:nth-child(5)  { animation-delay: 0.25s; }
-  .section:nth-child(6)  { animation-delay: 0.30s; }
-  .section:nth-child(7)  { animation-delay: 0.35s; }
-  .section:nth-child(8)  { animation-delay: 0.40s; }
-  .section:nth-child(9)  { animation-delay: 0.45s; }
-  .section:nth-child(10) { animation-delay: 0.50s; }
-  .section:nth-child(11) { animation-delay: 0.55s; }
-  .section:nth-child(12) { animation-delay: 0.60s; }
-
-  .particle {
-    position: fixed;
-    width: 3px;
-    height: 3px;
-    border-radius: 0;
-    pointer-events: none;
-    animation: float-up linear infinite;
+  .reveal {
     opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 
-  @keyframes float-up {
-    0% { transform: translateY(100vh); opacity: 0; }
-    10% { opacity: 0.6; }
-    90% { opacity: 0.3; }
-    100% { transform: translateY(-20px); opacity: 0; }
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    header { padding: 16px 20px; }
+    nav { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat-item { border-right: 1px solid rgba(0,112,204,0.15); border-bottom: 1px solid rgba(0,112,204,0.15); padding: 20px 12px; }
+    .stat-item:nth-child(2) { border-right: none; }
+    .stat-item:nth-child(3) { border-bottom: none; }
+    .stat-item:nth-child(4) { border-right: none; border-bottom: none; }
+    .stat-num { font-size: 1.4rem; }
+    .stat-label { font-size: 0.65rem; letter-spacing: 1px; }
+    .app-section { grid-template-columns: 1fr; padding: 40px 24px 80px; }
+    .features { padding: 0 24px 60px; }
+    .plans-wrapper { padding: 0 24px; }
+    .modal { padding: 32px 24px; }
+    footer { padding: 40px 24px; }
+    .section-header { padding: 60px 24px 40px; }
+    .controller-bg { font-size: 16rem; }
   }
+
+
+  /* ── MOCK GAME INTERACTIVE ── */
+  .mock-game {
+    cursor: pointer;
+    user-select: none;
+  }
+  .mock-game-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+    background: rgba(0,0,0,0.45);
+    color: var(--blue-glow);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .mock-game-overlay::after { content: '↓'; }
+  .mock-game:hover .mock-game-overlay { opacity: 1; }
+
+  .mock-game.queued .mock-game-overlay { opacity:1; background:rgba(0,48,135,0.6); }
+  .mock-game.queued .mock-game-overlay::after { content: '⏳'; }
+  .mock-game.active-dl .mock-game-overlay { opacity:1; background:rgba(0,80,0,0.6); color:var(--green); animation: dl-pulse 0.8s ease-in-out infinite; }
+  .mock-game.active-dl .mock-game-overlay::after { content: '↓'; }
+  .mock-game.done .mock-game-overlay { opacity:1; background:rgba(0,60,0,0.6); color:var(--green); }
+  .mock-game.done .mock-game-overlay::after { content: '✓'; }
+  .mock-game.disabled { pointer-events: none; }
+
+  @keyframes dl-pulse {
+    0%,100% { opacity:0.7; }
+    50%      { opacity:1;   }
+  }
+
+  /* ── DL PANEL ── */
+  .mock-dl-panel {
+    background: rgba(0,20,50,0.7);
+    border: 1px solid rgba(0,112,204,0.35);
+    border-radius: 5px;
+    padding: 10px 12px;
+  }
+  .mock-dl-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .mock-dl-step-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--blue-glow);
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+  }
+  .mock-progress-fill-interactive {
+    background: linear-gradient(90deg, var(--blue), var(--blue-glow));
+    transition: width 0.12s linear;
+    box-shadow: 0 0 8px rgba(0,170,255,0.6);
+  }
+  .mock-progress-fill-interactive.step-install {
+    background: linear-gradient(90deg, #0a6030, var(--green));
+    box-shadow: 0 0 8px rgba(0,255,136,0.6);
+  }
+  .mock-progress-fill-interactive.step-art {
+    background: linear-gradient(90deg, #6030a0, #cc88ff);
+    box-shadow: 0 0 8px rgba(200,136,255,0.6);
+  }
+
+  /* ── QUEUE ITEM ── */
+  .mock-queue-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    color: rgba(200,200,210,0.55);
+    background: rgba(0,112,204,0.07);
+    border: 1px solid rgba(0,112,204,0.15);
+    border-radius: 3px;
+    padding: 4px 8px;
+  }
+
+  /* ── TOAST ── */
+  .mock-toast {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    padding: 7px 12px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    animation: toast-in 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    letter-spacing: 0.5px;
+  }
+  .mock-toast.success {
+    background: rgba(0,40,20,0.95);
+    border: 1px solid rgba(0,255,136,0.4);
+    color: var(--green);
+  }
+  .mock-toast.info {
+    background: rgba(0,20,50,0.95);
+    border: 1px solid rgba(0,170,255,0.4);
+    color: var(--blue-glow);
+  }
+  @keyframes toast-in {
+    from { opacity:0; transform:translateY(8px) scale(0.95); }
+    to   { opacity:1; transform:translateY(0) scale(1); }
+  }
+  @keyframes toast-out {
+    from { opacity:1; transform:scale(1); }
+    to   { opacity:0; transform:scale(0.9); }
+  }
+  @keyframes blink-hint {
+    0%,100% { opacity:0.55; }
+    50%      { opacity:1; }
+  }
+  #mockHint { animation: blink-hint 1.8s ease-in-out infinite; }
+
+  /* ── VIDEO SECTION ── */
+  .video-frame {
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgba(0,112,204,0.45);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(0,170,255,0.1),
+      0 24px 80px rgba(0,0,0,0.7),
+      0 0 60px rgba(0,112,204,0.2);
+  }
+  .video-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(0,48,135,0.45);
+    backdrop-filter: blur(8px);
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(0,112,204,0.3);
+  }
+
+  @media (max-width: 768px) {
+    #demo { padding: 60px 24px 80px; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
 </style>
 </head>
 <body>
 
-<div class="particle" style="left:5%;background:#ff8c00;animation-duration:12s;animation-delay:0s;"></div>
-<div class="particle" style="left:20%;background:#ffd700;animation-duration:16s;animation-delay:2s;"></div>
-<div class="particle" style="left:38%;background:#ff006e;animation-duration:10s;animation-delay:5s;"></div>
-<div class="particle" style="left:57%;background:#ff8c00;animation-duration:14s;animation-delay:1s;"></div>
-<div class="particle" style="left:73%;background:#ffd700;animation-duration:11s;animation-delay:7s;"></div>
-<div class="particle" style="left:88%;background:#ff006e;animation-duration:13s;animation-delay:3s;"></div>
+<!-- BACKGROUND ELEMENTS -->
+<div class="bg-grid"></div>
+<div class="symbols" id="symbols"></div>
 
+<!-- HEADER -->
 <header>
-  <div class="header-bg"></div>
-  <div class="grid-floor"></div>
-  <div class="header-content">
-    <div class="ps2-logo-badge">PS2 FOREVER</div>
-    <h1>Termos de Uso</h1>
-    <p class="subtitle">Regras &amp; condições de uso do aplicativo</p>
-    <div class="update-chip">ÚLTIMA ATUALIZAÇÃO: 09 DE MAIO DE 2026</div>
-  </div>
+  <div class="logo">PS2 FOREVER</div>
+  <nav>
+    <a href="#recursos">Recursos</a>
+    <a href="#planos">Planos</a>
+    <a href="#app">Aplicativo</a>
+    <a href="#demo">Demo</a>
+    <a href="https://github.com/ps2-forever/ps2-forever.github.io/releases/download/Lan%C3%A7amento/PS2Forever-1.0.4.zip" class="btn-nav" style="text-decoration:none;">⬇ Baixar v1.0</a>
+  </nav>
 </header>
 
-<div class="container">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="controller-bg">🎮</div>
 
-  <div class="divider"><span class="divider-icon">📀</span></div>
+  <div class="hero-badge">// PLAYSTATION 1 &amp; 2 · DOWNLOAD DIRETO · WINDOWS 10+ · v1.0</div>
 
-  <!-- 1 -->
-  <div class="section">
-    <span class="section-num">01</span>
-    <h2>Natureza do aplicativo</h2>
-    <p>O PS2 Forever é um aplicativo que atua como agregador, organizador e facilitador de acesso a informações, catálogos, listas e links de terceiros. O aplicativo não é responsável pela criação, hospedagem, manutenção, disponibilidade ou moderação do conteúdo fornecido por fontes externas.</p>
-    <p>O PS2 Forever pode exibir botões, atalhos, referências, redirecionamentos, integrações e recursos que levam o usuário a conteúdos externos. Quando isso ocorrer, o conteúdo acessado passa a ser de responsabilidade exclusiva do respectivo terceiro.</p>
-    <span class="pixel-corner">APP.INFO</span>
+  <h1 class="hero-title">
+    <span class="ps">PS2</span>
+    <span class="forever">FOREVER</span>
+  </h1>
+
+  <p class="hero-subtitle">O clássico nunca morre</p>
+
+  <p class="hero-desc">
+    Baixe e instale jogos de PS1 e PS2 com um clique — direto no seu pendrive, HD ou rede. Capas, artes, mods e muito mais. O nosso software faz tudo por você.
+  </p>
+
+  <div class="hero-cta">
+    <a href="https://github.com/ps2-forever/ps2-forever.github.io/releases/download/Lan%C3%A7amento/PS2Forever-1.0.4.zip" class="btn-primary" style="text-decoration:none;display:inline-block;">⬇ Baixar Grátis — v1.0</a>
+    <button class="btn-secondary" onclick="document.getElementById('planos').scrollIntoView({behavior:'smooth'})">Ver Planos</button>
   </div>
+</section>
 
-  <!-- 2 -->
-  <div class="section">
-    <span class="section-num">02</span>
-    <h2>Ausência de hospedagem de conteúdo</h2>
-    <p>O PS2 Forever não declara, garante nem assume que seja titular, distribuidor, sublicenciante ou custodiante de jogos, aplicativos, temas, artes, arquivos, imagens, páginas, links ou quaisquer outros materiais acessados por meio do aplicativo.</p>
-    <div class="highlight-box">📌 Na medida do possível, o aplicativo apenas apresenta referências e caminhos de acesso a conteúdos já disponibilizados por terceiros. Qualquer indisponibilidade ou erro em conteúdo de terceiros não gera responsabilidade do PS2 Forever.</div>
-    <span class="pixel-corner">HOST.NONE</span>
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">10.000+</div>
+    <div class="stat-label">Jogos disponíveis</div>
   </div>
-
-  <!-- 3 -->
-  <div class="section">
-    <span class="section-num">03</span>
-    <h2>Uso por conta e risco do usuário</h2>
-    <p>O uso do aplicativo é de inteira responsabilidade do usuário. O PS2 Forever é fornecido no estado em que se encontra, sem garantias de disponibilidade contínua, compatibilidade ou exatidão.</p>
-    <p>O usuário reconhece que algumas funções do aplicativo podem:</p>
-    <ul>
-      <li>Baixar arquivos de fontes externas</li>
-      <li>Abrir links em navegadores ou aplicativos de terceiros</li>
-      <li>Instalar, copiar, organizar, converter, renomear ou excluir arquivos locais</li>
-      <li>Modificar pastas, configurações e estruturas de armazenamento do usuário</li>
-      <li>Depender de conexão com a internet, serviços remotos ou permissões do sistema</li>
-    </ul>
-    <div class="highlight-box red">⚠️ O usuário assume integralmente os riscos relacionados a essas operações, incluindo perda de dados, incompatibilidade, falha de instalação ou qualquer outra consequência.</div>
-    <span class="pixel-corner">RISK.USR</span>
+  <div class="stat-item reveal">
+    <div class="stat-num">PS1 & PS2</div>
+    <div class="stat-label">Plataformas suportadas</div>
   </div>
-
-  <!-- 4 -->
-  <div class="section">
-    <span class="section-num">04</span>
-    <h2>Responsabilidade do usuário sobre seus dispositivos e arquivos</h2>
-    <p>O usuário é o único responsável por:</p>
-    <ul>
-      <li>Verificar a origem, integridade, compatibilidade e legalidade de qualquer conteúdo acessado</li>
-      <li>Criar cópias de segurança antes de instalar, converter, mover, sobrescrever ou excluir arquivos</li>
-      <li>Manter permissões, espaço em disco, conexão e configuração adequadas ao uso</li>
-      <li>Observar as leis aplicáveis, os direitos de terceiros e os termos dos serviços acessados</li>
-    </ul>
-    <p>O PS2 Forever não responde por danos diretos, indiretos, incidentais, consequenciais ou especiais, incluindo perda de dados, falhas de sistema ou qualquer prejuízo decorrente do uso do aplicativo.</p>
-    <span class="pixel-corner">USER.RESP</span>
+  <div class="stat-item reveal">
+    <div class="stat-num">1 Clique</div>
+    <div class="stat-label">Instalação automática</div>
   </div>
-
-  <!-- 5 -->
-  <div class="section">
-    <span class="section-num">05</span>
-    <h2>Conteúdos de terceiros e links externos</h2>
-    <p>O aplicativo pode exibir ou abrir conteúdos provenientes de terceiros, como páginas da web, repositórios, arquivos hospedados em serviços externos, imagens, temas, artes, listas e outros recursos similares.</p>
-    <p>O PS2 Forever não controla e não se responsabiliza por:</p>
-    <ul>
-      <li>Precisão, completude ou atualidade de informações fornecidas por terceiros</li>
-      <li>Segurança, disponibilidade, permanência ou legitimidade de links externos</li>
-      <li>Mudanças de política, cobrança, remoção de conteúdo ou encerramento de serviços de terceiros</li>
-      <li>Eventuais softwares, scripts, anúncios, cookies, rastreadores ou práticas adotadas por sites externos</li>
-    </ul>
-    <div class="highlight-box">🔗 O acesso a qualquer link externo é feito por conta e risco do usuário.</div>
-    <span class="pixel-corner">EXT.LINK</span>
+  <div class="stat-item reveal">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">Atualizações diárias</div>
   </div>
-
-  <!-- 6 -->
-  <div class="section">
-    <span class="section-num">06</span>
-    <h2>Verificação de compatibilidade e legalidade</h2>
-    <p>O PS2 Forever não garante que qualquer conteúdo listado, baixado, convertido, instalado ou exibido seja compatível com todos os modelos de aparelho, versões de sistema, regiões ou formatos.</p>
-    <p>Também não é responsabilidade do aplicativo verificar, em nome do usuário, a titularidade, a licença, a autorização de distribuição ou a legalidade de cada item disponibilizado por terceiros. O usuário deve conferir, por conta própria, se possui direito de acessar, baixar, armazenar e utilizar o material desejado.</p>
-    <span class="pixel-corner">LEGAL.CHK</span>
-  </div>
-
-  <!-- 7 -->
-  <div class="section">
-    <span class="section-num">07</span>
-    <h2>Disponibilidade do serviço</h2>
-    <p>O PS2 Forever pode ser alterado, suspenso, interrompido ou encerrado a qualquer momento, total ou parcialmente, com ou sem aviso prévio, especialmente em caso de manutenção, ajustes técnicos, mudanças de API ou motivos operacionais.</p>
-    <p>O aplicativo depende de serviços externos para parte de suas funcionalidades, portanto o funcionamento pode variar conforme a disponibilidade dessas fontes e não há garantia de continuidade indefinida.</p>
-    <span class="pixel-corner">SVC.AVAIL</span>
-  </div>
-
-  <!-- 8 -->
-  <div class="section">
-    <span class="section-num">08</span>
-    <h2>Isenção de garantias</h2>
-    <p>Na máxima extensão permitida pela legislação aplicável, o PS2 Forever é fornecido "como está" e "conforme disponível", sem garantias expressas ou implícitas, incluindo, sem limitação, garantias de comerciabilidade, adequação a um propósito específico, não violação de direitos de terceiros, precisão de informações, segurança ou funcionamento ininterrupto.</p>
-    <span class="pixel-corner">NOWARRANTY</span>
-  </div>
-
-  <!-- 9 -->
-  <div class="section">
-    <span class="section-num">09</span>
-    <h2>Limitação de responsabilidade</h2>
-    <p>Na máxima extensão permitida pela legislação aplicável, o PS2 Forever, seus desenvolvedores, mantenedores, colaboradores e operadores não serão responsabilizados por quaisquer perdas, danos, reclamações ou prejuízos decorrentes de:</p>
-    <ul>
-      <li>Uso ou impossibilidade de uso do aplicativo</li>
-      <li>Acesso a links, arquivos ou serviços de terceiros</li>
-      <li>Conteúdo disponibilizado por terceiros</li>
-      <li>Alterações em APIs, servidores ou fontes externas</li>
-      <li>Ações, omissões ou decisões tomadas pelo próprio usuário</li>
-      <li>Danos a dados, arquivos, configurações, mídias ou dispositivos do usuário</li>
-    </ul>
-    <span class="pixel-corner">LIAB.LMT</span>
-  </div>
-
-  <!-- 10 -->
-  <div class="section">
-    <span class="section-num">10</span>
-    <h2>Alterações destes termos</h2>
-    <p>Estes Termos de Uso podem ser atualizados a qualquer momento. A versão mais recente substitui as anteriores a partir da data de publicação indicada no topo deste documento.</p>
-    <div class="highlight-box">📋 O uso contínuo do aplicativo após a atualização implica aceitação dos novos termos.</div>
-    <span class="pixel-corner">VER.LOG</span>
-  </div>
-
-  <!-- 11 -->
-  <div class="section">
-    <span class="section-num">11</span>
-    <h2>Contato</h2>
-    <p>Se necessário, o usuário poderá buscar suporte pelos canais oficiais informados pelo projeto ou pela comunidade responsável pelo aplicativo.</p>
-    <span class="pixel-corner">CONTACT.INF</span>
-  </div>
-
-  <!-- 12 -->
-  <div class="section">
-    <span class="section-num">12</span>
-    <h2>Disposições finais</h2>
-    <p>Caso alguma cláusula deste documento seja considerada inválida, ilegal ou inexequível, as demais permanecerão em vigor.</p>
-    <p>Este documento tem finalidade informativa e operacional para o uso do aplicativo e não substitui assessoria jurídica profissional.</p>
-    <span class="pixel-corner">README.TXT</span>
-  </div>
-
 </div>
 
+<!-- FEATURES -->
+<section id="recursos">
+  <div class="section-header">
+    <span class="section-tag">// funcionalidades</span>
+    <h2 class="section-title">Tudo que você precisa<br>em um só lugar</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="features">
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <span class="feature-icon">⚡</span>
+        <div class="feature-title">Download Ultrarrápido</div>
+        <p class="feature-desc">Links diretos com velocidade máxima. Sem espera, sem fila, sem limite de banda.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">💾</span>
+        <div class="feature-title">Instalação Automática</div>
+        <p class="feature-desc">Pendrive, HD externo ou rede local. O software detecta e instala automaticamente onde você quiser.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🖼️</span>
+        <div class="feature-title">Capas e Artes em HD</div>
+        <p class="feature-desc">Baixe capas originais, banners e artes para deixar sua biblioteca impecável.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🌎</span>
+        <div class="feature-title">Jogos em PT-BR</div>
+        <p class="feature-desc">Versões traduzidas, mods e patches em português disponíveis todos os dias.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">📱</span>
+        <div class="feature-title">Windows & Android</div>
+        <p class="feature-desc">Compatível com PC e celular Android. Use onde e como quiser.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">💬</span>
+        <div class="feature-title">Grupo Privado no WhatsApp</div>
+        <p class="feature-desc">Receba novidades, lançamentos e alertas de novos jogos no seu WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="planos">
+  <div class="section-header">
+    <span class="section-tag">// escolha seu plano</span>
+    <h2 class="section-title">Simples, direto<br>e sem enrolação</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="plans-wrapper">
+
+    <!-- FREE -->
+    <div class="plan-card free-card reveal">
+      <div class="plan-name">Teste Grátis</div>
+      <div class="plan-price">
+        <span class="plan-amount" style="color: var(--green); text-shadow: 0 0 20px rgba(0,255,136,0.4);">R$0</span>
+      </div>
+      <p style="font-size:0.85rem; color: rgba(200,200,210,0.5); margin-bottom: 4px;">7 dias · Sem cartão · Sem compromisso</p>
+      <div class="plan-divider" style="background: linear-gradient(90deg, transparent, rgba(0,255,136,0.4), transparent);"></div>
+      <ul class="plan-features">
+        <li><span class="check green">✓</span><strong>15 jogos de PS1/PS2 por dia</strong></li>
+        <li><span class="check green">✓</span>Válido por 7 dias</li>
+        <li><span class="check green">✓</span>Link direto de download</li>
+        <li><span class="check green">✓</span>Instalação automática (pendrive, HD ou rede)</li>
+        <li><span class="check green">✓</span>Capas e artes para os jogos</li>
+      </ul>
+      <a href="https://github.com/ps2-forever/ps2-forever.github.io/releases/download/Lan%C3%A7amento/PS2Forever-1.0.4.zip" class="plan-btn free-btn" style="text-decoration:none;display:block;text-align:center;" download>⬇ Baixar Agora — Grátis</a>
+    </div>
+
+    <!-- BASIC -->
+    <div class="plan-card reveal">
+      <div class="plan-name">Plano Básico</div>
+      <div class="plan-price">
+        <span class="plan-currency">R$</span>
+        <span class="plan-amount">10</span>
+      </div>
+      <p style="font-size:0.85rem; color: rgba(200,200,210,0.5); margin-bottom: 4px;">por mês</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span><strong>60 jogos de PS1/PS2 por dia</strong></li>
+        <li><span class="check">✓</span>Jogos com links diretos</li>
+        <li><span class="check">✓</span>Grupo privado no WhatsApp</li>
+        <li><span class="check">✓</span>Instalação automática (pendrive, HD ou rede)</li>
+        <li><span class="check">✓</span>Capas e artes facilmente</li>
+        <li><span class="check">✓</span>Download muito rápido</li>
+        <li><span class="check">✓</span>Envio de pedidos</li>
+        <li><span class="check">✓</span>Mods, PT-BR e atualizações diárias</li>
+      </ul>
+      <a href="https://github.com/ps2-forever/ps2-forever.github.io/releases/download/Lan%C3%A7amento/PS2Forever-1.0.4.zip" class="plan-btn outline-btn" style="text-decoration:none;display:block;text-align:center;" download>⬇ Baixar e Assinar</a>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="plan-card featured reveal">
+      <div class="plan-badge">Mais Popular</div>
+      <div class="plan-name">Plano Premium</div>
+      <div class="plan-price">
+        <span class="plan-currency">R$</span>
+        <span class="plan-amount">20</span>
+      </div>
+      <p style="font-size:0.85rem; color: rgba(200,200,210,0.5); margin-bottom: 4px;">por mês</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span><strong>150 jogos de PS1/PS2 por dia</strong></li>
+        <li><span class="check">✓</span>Jogos com links diretos</li>
+        <li><span class="check">✓</span>Grupo privado no WhatsApp</li>
+        <li><span class="check">✓</span>Instalação automática (pendrive, HD ou rede)</li>
+        <li><span class="check">✓</span>Capas e artes facilmente</li>
+        <li><span class="check">✓</span>Download muito rápido</li>
+        <li><span class="check">✓</span>Envio de pedidos</li>
+        <li><span class="check">✓</span>Mods, PT-BR e atualizações diárias</li>
+        <li><span class="check">✓</span><strong>Suporte 24 horas</strong></li>
+      </ul>
+      <a href="https://github.com/ps2-forever/ps2-forever.github.io/releases/download/Lan%C3%A7amento/PS2Forever-1.0.4.zip" class="plan-btn primary-btn" style="text-decoration:none;display:block;text-align:center;" download>⬇ Baixar e Assinar Premium</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- APP SECTION -->
+<section id="app" style="background: rgba(0,48,135,0.06); border-top: 1px solid rgba(0,112,204,0.15); border-bottom: 1px solid rgba(0,112,204,0.15);">
+  <div class="app-section">
+    <div class="app-info reveal">
+      <span class="section-tag">// o aplicativo</span>
+      <h2 class="app-title">Simples como<br>apertar START</h2>
+      <p class="app-desc">
+        Nossa interface foi pensada para ser tão intuitiva quanto o controle de um PS2. Pesquise o jogo, clique em baixar, escolha o destino. Pronto. Em minutos o jogo estará instalado e pronto para jogar.
+      </p>
+      <div class="download-btns">
+        <a href="https://github.com/ps2-forever/ps2-forever.github.io/releases/download/Lan%C3%A7amento/PS2Forever-1.0.4.zip" class="dl-btn" download>
+          <span class="dl-btn-icon">🖥️</span>
+          <div>
+            <div style="font-size:0.7rem; opacity:0.6; letter-spacing:1px;">WINDOWS 10 OU SUPERIOR</div>
+            <div>Baixar v1.0 — Grátis</div>
+          </div>
+        </a>
+        <span class="dl-btn" style="opacity:0.45; cursor:not-allowed; position:relative;">
+          <span class="dl-btn-icon">📱</span>
+          <div>
+            <div style="font-size:0.7rem; opacity:0.6; letter-spacing:1px;">EM DESENVOLVIMENTO</div>
+            <div>Android — Em breve</div>
+          </div>
+          <span style="position:absolute;top:5px;right:8px;font-size:0.5rem;font-family:'Share Tech Mono',monospace;color:var(--gold);letter-spacing:1px;background:rgba(255,215,0,0.12);padding:2px 6px;border-radius:2px;">EM BREVE</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="app-mockup reveal">
+      <div class="mockup-window" style="position:relative;">
+        <div class="mockup-titlebar">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="mockup-titlebar-text">PS2 Forever v1.0 — Biblioteca</span>
+        </div>
+        <div class="mockup-body" style="position:relative;">
+          <div class="mock-search">
+            🔍 <span style="opacity:0.5;">Buscar jogo de PS1 ou PS2...</span>
+          </div>
+
+          <div id="mockHint" style="font-family:'Share Tech Mono',monospace;font-size:0.62rem;color:rgba(0,170,255,0.6);text-align:center;margin-bottom:8px;letter-spacing:1px;">
+            ▸ Clique em um jogo para baixar
+          </div>
+
+          <div class="mock-games-grid" id="mockGamesGrid">
+            <div class="mock-game" data-id="0" data-name="Gran Turismo 4" data-icon="🎮" onclick="addToQueue(this)"><img class="mock-game-img" src="https://s8.ufrn.me/api/files/pbc_879072730/SCES-51719/sces_51719_f1rvf2bw5e_hhr35yy58g.jpg" alt="Gran Turismo 4" loading="lazy"><div class="mock-game-title">Gran Turismo 4</div><div class="mock-game-overlay"></div></div>
+            <div class="mock-game" data-id="1" data-name="God of War I" data-icon="🎮" onclick="addToQueue(this)"><img class="mock-game-img" src="https://wycqelpjajkeakbuzoxj.supabase.co/storage/v1/object/public/ptbr-covers/god-of-war-i-dublado-ia--1772211607345.png" alt="God of War I" loading="lazy"><div class="mock-game-title">God of War I</div><div class="mock-game-overlay"></div></div>
+            <div class="mock-game" data-id="2" data-name="God Hand" data-icon="🎮" onclick="addToQueue(this)"><img class="mock-game-img" src="https://s8.ufrn.me/api/files/pbc_879072730/SLUS-21503/slus_21503_o38vvx9l9k_m3bw13qifn.jpg" alt="God Hand" loading="lazy"><div class="mock-game-title">God Hand</div><div class="mock-game-overlay"></div></div>
+            <div class="mock-game" data-id="3" data-name="Bully" data-icon="🎮" onclick="addToQueue(this)"><img class="mock-game-img" src="https://s8.ufrn.me/api/files/pbc_879072730/SLUS-21269/slus_21269_gavhu6mv2a_smznmx1y85.jpg" alt="Bully" loading="lazy"><div class="mock-game-title">Bully</div><div class="mock-game-overlay"></div></div>
+            <div class="mock-game" data-id="4" data-name="Resident Evil 4" data-icon="🎮" onclick="addToQueue(this)"><img class="mock-game-img" src="https://wycqelpjajkeakbuzoxj.supabase.co/storage/v1/object/public/ptbr-covers/resident-evil-4-dublado-1772154786057.png" alt="Resident Evil 4" loading="lazy"><div class="mock-game-title">Resident Evil 4</div><div class="mock-game-overlay"></div></div>
+            <div class="mock-game" data-id="5" data-name="Ghost Rider" data-icon="🎮" onclick="addToQueue(this)"><img class="mock-game-img" src="https://s8.ufrn.me/api/files/pbc_879072730/SLES-54317/sles_54317_woqh06xfkb_457u137lk0.jpg" alt="Ghost Rider" loading="lazy"><div class="mock-game-title">Ghost Rider</div><div class="mock-game-overlay"></div></div>
+            <div class="mock-game" data-id="6" data-name="Bomba Patch" data-icon="🎮" onclick="addToQueue(this)"><img class="mock-game-img" src="https://wycqelpjajkeakbuzoxj.supabase.co/storage/v1/object/public/ptbr-covers/bomba-patch-4-6-2008--1773074957208.jpg" alt="Bomba Patch" loading="lazy"><div class="mock-game-title">Bomba Patch</div><div class="mock-game-overlay"></div></div>
+            <div class="mock-game" data-id="7" data-name="GTA San Andreas" data-icon="🎮" onclick="addToQueue(this)"><img class="mock-game-img" src="https://wycqelpjajkeakbuzoxj.supabase.co/storage/v1/object/public/ptbr-covers/gta-san-andreas-dublado--1772160669357.jpeg" alt="GTA San Andreas" loading="lazy"><div class="mock-game-title">GTA San Andreas</div><div class="mock-game-overlay"></div></div>
+          </div>
+
+          <!-- ACTIVE PROGRESS PANEL -->
+          <div id="mockDlPanel" class="mock-dl-panel" style="display:none;margin-top:10px;">
+            <div class="mock-dl-header">
+              <span id="mockDlIcon" style="font-size:1rem;flex-shrink:0;">⚔️</span>
+              <span id="mockDlName" style="font-family:'Share Tech Mono',monospace;font-size:0.68rem;color:#fff;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+              <span id="mockDlSpeed" class="mock-progress-text" style="flex-shrink:0;"></span>
+            </div>
+            <div id="mockDlStepLabel" class="mock-dl-step-label">Baixando...</div>
+            <div class="mock-progress" style="height:6px;border-radius:3px;">
+              <div id="mockDlFill" class="mock-progress-fill-interactive" style="width:0%;height:100%;border-radius:3px;"></div>
+            </div>
+            <div id="mockDlPercent" style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:rgba(200,200,210,0.5);text-align:right;margin-top:3px;">0%</div>
+          </div>
+
+          <!-- QUEUE -->
+          <div id="mockQueueBox" style="display:none;margin-top:8px;">
+            <div style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;color:rgba(0,170,255,0.45);letter-spacing:2px;margin-bottom:5px;">⏳ FILA DE DOWNLOAD</div>
+            <div id="mockQueueList" style="display:flex;flex-direction:column;gap:3px;max-height:60px;overflow:hidden;"></div>
+          </div>
+
+          <!-- TOAST AREA -->
+          <div id="mockToastArea" style="position:absolute;bottom:8px;right:8px;display:flex;flex-direction:column;gap:5px;z-index:20;pointer-events:none;width:calc(100% - 16px);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section id="demo" style="position:relative;z-index:2;padding:80px 40px 100px;background:rgba(0,0,0,0.3);border-top:1px solid rgba(0,112,204,0.15);border-bottom:1px solid rgba(0,112,204,0.15);">
+
+  <!-- background glow -->
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(0,112,204,0.12) 0%,transparent 70%);pointer-events:none;"></div>
+
+  <div class="section-header" style="padding:0 0 48px;">
+    <span class="section-tag">// demonstração</span>
+    <h2 class="section-title">Veja em ação</h2>
+    <p style="color:rgba(200,200,210,0.55);font-size:1rem;margin-top:16px;letter-spacing:1px;">Assista e veja como é simples baixar e instalar seus jogos favoritos.</p>
+    <div class="section-line"></div>
+  </div>
+
+  <div style="max-width:860px;margin:0 auto;position:relative;">
+
+    <!-- decorative corner lines -->
+    <div style="position:absolute;top:-12px;left:-12px;width:40px;height:40px;border-top:2px solid var(--blue-glow);border-left:2px solid var(--blue-glow);z-index:2;pointer-events:none;"></div>
+    <div style="position:absolute;top:-12px;right:-12px;width:40px;height:40px;border-top:2px solid var(--blue-glow);border-right:2px solid var(--blue-glow);z-index:2;pointer-events:none;"></div>
+    <div style="position:absolute;bottom:-12px;left:-12px;width:40px;height:40px;border-bottom:2px solid var(--blue-glow);border-left:2px solid var(--blue-glow);z-index:2;pointer-events:none;"></div>
+    <div style="position:absolute;bottom:-12px;right:-12px;width:40px;height:40px;border-bottom:2px solid var(--blue-glow);border-right:2px solid var(--blue-glow);z-index:2;pointer-events:none;"></div>
+
+    <!-- glow behind the player -->
+    <div style="position:absolute;inset:-2px;background:linear-gradient(135deg,rgba(0,112,204,0.25),rgba(0,48,135,0.15));border-radius:6px;filter:blur(8px);z-index:0;"></div>
+
+    <!-- video wrapper -->
+    <div class="video-frame reveal">
+      <div class="video-titlebar">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+        <span style="font-family:'Share Tech Mono',monospace;font-size:0.72rem;color:var(--silver);margin-left:10px;letter-spacing:1px;">PS2 Forever v1.0 — Demonstração</span>
+        <span style="margin-left:auto;font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:rgba(0,170,255,0.6);letter-spacing:1px;">▶ PREVIEW</span>
+      </div>
+      <div style="position:relative;width:100%;aspect-ratio:16/9;background:#000;">
+        <iframe
+          id="demoVideo"
+          width="560" height="315"
+          src="https://www.youtube.com/embed/SuUpfqs6ASw?si=bXVsrPSGb1AX2hl0"
+          title="PS2 Forever — Demonstração"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          style="position:absolute;inset:0;width:100%;height:100%;display:block;"
+        ></iframe>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CTA below video -->
+  <div style="text-align:center;margin-top:48px;" class="reveal">
+    <p style="font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:rgba(0,170,255,0.6);letter-spacing:2px;margin-bottom:20px;">// PRONTO PARA COMEÇAR?</p>
+    <a href="https://github.com/ps2-forever/ps2-forever.github.io/releases/download/Lan%C3%A7amento/PS2Forever-1.0.4.zip"
+       class="btn-primary"
+       style="text-decoration:none;display:inline-block;"
+       download>
+      ⬇ Baixar PS2 Forever v1.0 — Grátis
+    </a>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
 <footer>
-  <span class="footer-logo">PS2 FOREVER</span>
-  <div class="footer-icons">🎮 🕹️ 💾 📀 🖥️</div>
-  <p>© 2026 PS2 Forever · Todos os direitos reservados</p>
-  <p style="margin-top:6px;">TERMOS DE USO · v1.0.0</p>
+  <div class="footer-logo">PS2 FOREVER</div>
+  <div class="footer-symbols">
+    <span>△</span><span>○</span><span>✕</span><span>□</span>
+  </div>
+  <p class="footer-text">© 2025 PS2 Forever · O clássico nunca morre · Feito com ❤️ para a comunidade retrogaming</p>
 </footer>
 
+
+<script>
+  // ── FLOATING SYMBOLS ──
+  const syms = ['△', '○', '✕', '□', '△', '○', '✕', '□'];
+  const container = document.getElementById('symbols');
+  syms.forEach((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'sym';
+    el.textContent = s;
+    el.style.left = (Math.random() * 100) + '%';
+    el.style.animationDuration = (15 + Math.random() * 20) + 's';
+    el.style.animationDelay = (-Math.random() * 20) + 's';
+    el.style.fontSize = (1.5 + Math.random() * 3) + 'rem';
+    container.appendChild(el);
+  });
+
+  // Spawn more periodically
+  setInterval(() => {
+    const el = document.createElement('div');
+    el.className = 'sym';
+    el.textContent = syms[Math.floor(Math.random() * syms.length)];
+    el.style.left = (Math.random() * 100) + '%';
+    el.style.animationDuration = (15 + Math.random() * 20) + 's';
+    el.style.animationDelay = '0s';
+    el.style.fontSize = (1.5 + Math.random() * 3) + 'rem';
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 35000);
+  }, 2000);
+
+  // ── REVEAL ON SCROLL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (Array.from(reveals).indexOf(e.target) % 4 * 0.1) + 's';
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // ── MOCK QUEUE SYSTEM ──
+  const mockQueue   = [];
+  let   mockRunning = false;
+
+  const speeds = ['↓ 38 MB/s','↓ 52 MB/s','↓ 47 MB/s','↓ 61 MB/s','↓ 44 MB/s'];
+  function randSpeed(){ return speeds[Math.floor(Math.random()*speeds.length)]; }
+
+  function addToQueue(el) {
+    const id   = el.dataset.id;
+    const name = el.dataset.name;
+    const icon = el.dataset.icon;
+
+    // already queued or done?
+    if (el.classList.contains('queued') || el.classList.contains('active-dl') || el.classList.contains('done')) return;
+
+    el.classList.add('queued', 'disabled');
+    document.getElementById('mockHint').style.display = 'none';
+
+    mockQueue.push({ id, name, icon, el });
+    renderQueueList();
+
+    if (!mockRunning) processNext();
+  }
+
+  function renderQueueList() {
+    const box  = document.getElementById('mockQueueBox');
+    const list = document.getElementById('mockQueueList');
+    if (mockQueue.length === 0) { box.style.display = 'none'; return; }
+    box.style.display = 'block';
+    list.innerHTML = mockQueue.map(g =>
+      `<div class="mock-queue-item">${g.icon} <span>${g.name}</span></div>`
+    ).join('');
+  }
+
+  function processNext() {
+    if (mockQueue.length === 0) {
+      mockRunning = false;
+      document.getElementById('mockDlPanel').style.display = 'none';
+      document.getElementById('mockQueueBox').style.display = 'none';
+      document.getElementById('mockHint').style.display = 'block';
+      return;
+    }
+    mockRunning = true;
+    const item = mockQueue.shift();
+    renderQueueList();
+
+    item.el.classList.remove('queued');
+    item.el.classList.add('active-dl');
+
+    const panel    = document.getElementById('mockDlPanel');
+    const nameEl   = document.getElementById('mockDlName');
+    const iconEl   = document.getElementById('mockDlIcon');
+    const speedEl  = document.getElementById('mockDlSpeed');
+    const stepEl   = document.getElementById('mockDlStepLabel');
+    const fillEl   = document.getElementById('mockDlFill');
+    const pctEl    = document.getElementById('mockDlPercent');
+
+    panel.style.display = 'block';
+    nameEl.textContent  = item.name;
+    iconEl.textContent  = item.icon;
+
+    const steps = [
+      { label: '↓  BAIXANDO JOGO...', color: 'step-download', speed: randSpeed(), duration: 3500 },
+      { label: '💾  INSTALANDO NO PENDRIVE...', color: 'step-install', speed: '',          duration: 3200 },
+      { label: '🖼️  BAIXANDO CAPAS E ARTES...', color: 'step-art',     speed: '',          duration: 2800 },
+    ];
+
+    let stepIdx = 0;
+
+    function runStep() {
+      if (stepIdx >= steps.length) {
+        // Done!
+        fillEl.style.width = '100%';
+        pctEl.textContent  = '100%';
+        item.el.classList.remove('active-dl');
+        item.el.classList.add('done');
+
+        showToast('✅  ' + item.name + ' instalado com sucesso!', 'success');
+        setTimeout(processNext, 600);
+        return;
+      }
+
+      const step = steps[stepIdx];
+      fillEl.className = 'mock-progress-fill-interactive ' + step.color;
+      stepEl.textContent  = step.label;
+      speedEl.textContent = step.speed;
+      fillEl.style.width  = '0%';
+      pctEl.textContent   = '0%';
+
+      const start    = performance.now();
+      const duration = step.duration;
+
+      function tick(now) {
+        const elapsed = now - start;
+        const raw     = elapsed / duration;
+        // ease-in-out cubic for natural feel
+        const t = raw < 0.5 ? 4*raw*raw*raw : 1-Math.pow(-2*raw+2,3)/2;
+        const pct = Math.min(t * 100, 100);
+        fillEl.style.width = pct + '%';
+        pctEl.textContent  = Math.floor(pct) + '%';
+
+        if (elapsed < duration) {
+          requestAnimationFrame(tick);
+        } else {
+          fillEl.style.width = '100%';
+          pctEl.textContent  = '100%';
+          stepIdx++;
+          setTimeout(runStep, 300);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    runStep();
+  }
+
+  function showToast(msg, type) {
+    const area  = document.getElementById('mockToastArea');
+    const toast = document.createElement('div');
+    toast.className = 'mock-toast ' + type;
+    toast.textContent = msg;
+    area.appendChild(toast);
+    setTimeout(() => {
+      toast.style.animation = 'toast-out 0.3s ease forwards';
+      setTimeout(() => toast.remove(), 300);
+    }, 3000);
+  }
+
+</script>
 </body>
 </html>
